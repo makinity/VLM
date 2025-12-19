@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluation Logs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8 bg-gray-50 text-gray-800 font-sans">
+  <h1 class="text-3xl font-bold mb-2">📋 Evaluation Logs</h1>
+
+  <div class="mb-6">
+    <a href="/" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-medium px-4 py-2 rounded">
+      ⬅ Back to Evaluation
+    </a>
+  </div>
+
+  {% if evaluations %}
+  <table class="min-w-full bg-white shadow rounded">
+    <thead>
+      <tr class="bg-blue-100 text-left text-sm font-semibold">
+        <th class="p-2">Student Name</th>
+        <th class="p-2">Screenshot</th>
+        <th class="p-2">Scores</th>
+        <th class="p-2">Total Score</th>
+        <th class="p-2">Evaluation</th>
+      </tr>
+    </thead>
+    <tbody class="text-sm">
+      {% for row in evaluations %}
+      <tr class="border-t align-top">
+        <td class="p-2">{{ row.student_name }}</td>
+        <td class="p-2">
+          <img src="{{ row.image_url }}" alt="screenshot" class="w-32 rounded border" />
+        </td>
+        <td class="p-2">{{ row.scores }}</td>
+        <td class="p-2 font-bold">{{ row.total_score }}</td>
+        <td class="p-2 text-xs text-gray-600 whitespace-pre-line max-w-xs overflow-auto">{{ row.evaluation_text }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No records found.</p>
+  {% endif %}
+</body>
+</html>
